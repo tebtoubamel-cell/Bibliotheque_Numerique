@@ -1,0 +1,41 @@
+@startuml
+class Book {
+  -title: str
+  -author: str
+  -category: str
+  -is_available: bool
+  +__str__()
+}
+
+class User {
+  -name: str
+  -loans: list
+  +__str__()
+}
+
+class Loan {
+  -book: Book
+  -user: User
+  -date: datetime
+  +return_book()
+  +__str__()
+}
+
+class Library {
+  -books: list
+  -users: list
+  -loans: list
+  +add_book(title, author, category)
+  +remove_book(title)
+  +add_user(name)
+  +borrow_book(title, user_name)
+  +return_book(title, user_name)
+  +show_status()
+}
+
+Library "1" *-- "*" Book
+Library "1" *-- "*" User
+Library "1" *-- "*" Loan
+User "1" *-- "*" Loan
+Book "1" *-- "*" Loan
+@enduml
